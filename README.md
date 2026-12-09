@@ -1,122 +1,78 @@
 # Resilience Protocol
-### A VR Stress Inoculation Simulation built in Unreal Engine 5.6
+
+A PC VR escape room with an autonomous MetaHuman enemy, built in Unreal Engine 5.6.
 
 > You can't fight back. You can only survive.
 
-Resilience Protocol is a first-person VR horror escape game designed as a **Stress Inoculation Training (SIT)** simulation. The player is trapped in an abandoned facility and must restore power, solve physics-based puzzles, and escape — all while being hunted by an autonomous AI enemy. The experience is designed so that genuine fear and psychological pressure are not side effects, but the point.
+[![Gameplay preview: the enemy walking up the corridor](media/video/preview.gif)](media/video/trailer.mp4)
 
-Built as a final project for **CSCI 5619: Virtual Reality and 3D Interaction** at the University of Minnesota.
+**[Watch the trailer (54 s)](media/video/trailer.mp4)** · [Original course demo](https://drive.google.com/file/d/1-g529OeXJKjoKnbQD4IJj7RUHxDDUOUf/view?usp=sharing) · [Course report](docs/report.pdf) · [Slides](docs/presentation.pdf)
 
----
+I built it in Fall 2025 as my final project for CSCI 5619 (Virtual Reality and 3D Interaction) at the University of Minnesota. The idea comes from stress inoculation training, where people get used to pressure by facing it in steps. You're alone in a dark, abandoned building, you have tasks that need your hands, and something is looking for you.
 
-## Demo
+## Three stages
 
-[![Watch the Demo](media/screenshots/thumbnail.png)](https://drive.google.com/file/d/1-g529OeXJKjoKnbQD4IJj7RUHxDDUOUf/view?usp=sharing)
+| Stage | What you do |
+|---|---|
+| 1. Power | Find four colored fuses with a head-mounted light and snap them into the fuse box |
+| 2. Access | Collect a door code from several computer screens and tap it into a 3D keypad with your fingertip |
+| 3. Escape | Rotate four paintings until they match the reference images |
 
----
+![The enemy in the corridor](media/current/enemy.jpg)
 
-## Screenshots
+| ![Carrying a fuse](media/current/carry.jpg) | ![Screens with parts of the code](media/current/screens.jpg) |
+|:---:|:---:|
+| Carrying a fuse to the box | Parts of the code on the screens |
+| ![Fuse box with all four fuses](media/current/fusebox.jpg) | ![Pressing the keypad by fingertip](media/current/keypad.jpg) |
+| All four fuses in | Pressing the code in |
 
-<table>
-  <tr>
-    <td><img src="media/screenshots/screenshot_atrium.png" alt="Atrium" width="100%"/></td>
-    <td><img src="media/screenshots/screenshot_interior.png" alt="Interior" width="100%"/></td>
-  </tr>
-  <tr>
-    <td align="center"><em>Main atrium — baked lighting, abandoned atmosphere</em></td>
-    <td align="center"><em>Interior room</em></td>
-  </tr>
-  <tr>
-    <td><img src="media/screenshots/screenshot_fuse.png" alt="Fuse Box" width="100%"/></td>
-    <td><img src="media/screenshots/screenshot_keypad.png" alt="Keypad" width="100%"/></td>
-  </tr>
-  <tr>
-    <td align="center"><em>Stage 1 — physics-based fuse box puzzle</em></td>
-    <td align="center"><em>Stage 2 — physical 3D keypad interaction</em></td>
-  </tr>
-  <tr>
-    <td colspan="2"><img src="media/screenshots/screenshot_ai.png" alt="AI Shadow" width="100%"/></td>
-  </tr>
-</table>
+## How it works
 
----
+**Enemy.** A MetaHuman that I made pale and blank on purpose, so it looks a bit wrong. It uses Unreal's `PawnSensing` to see you (it doesn't react to sound) and patrols to random reachable points, so you can't memorize its route. When it spots you it plays a sound and runs. If it catches you, the level starts over.
 
-## How It Works
+**Hands.** The puzzles are physical. Fuses snap into their slots on contact, and the keypad uses a small sphere collider on your fingertip, so you press the buttons instead of pointing a laser at them.
 
-The simulation is structured as a linear escape room with three stages of escalating difficulty, based on the **graduated stress exposure** model from cognitive-behavioral research.
+**Audio.** Two music tracks crossfade over half a second when the enemy changes state. Its footsteps get louder as it gets closer.
 
-**Stage 1 — Restore Power**
-The game begins in complete darkness. The player must scavenge for four colored fuses and physically insert them into a fuse box to restore power. Simple task. Hard to do when something is hunting you.
+**Comfort and rendering.** A vignette darkens the edges of your view while you move, which is there for motion sickness. The project uses forward shading and MSAA and runs on a PC through OpenXR.
 
-**Stage 2 — Bypass the Door**
-A locked door blocks the exit. The code is hidden across several laptop screens scattered around the room. The keypad is a fully physical 3D object — the player physically taps the buttons with their index finger to enter the sequence.
-
-**Stage 3 — Escape**
-Four paintings on the wall must be rotated to match reference images found on nearby screens. The final exit only opens when all four are correct.
-
----
-
-## Key Technical Systems
-
-**The Stressor AI**
-The enemy is built on a MetaHuman character to tap into the Uncanny Valley effect — a human face with no expression, sprinting at you in VR. It uses UE5's `PawnSensing` component with a 90° vision cone and a hearing threshold that responds to nearby physics noise. Patrol movement uses randomized Target Points so the pattern is never memorizable. On detection, a custom `Spot Player` event fires instantly — cancelling patrol, triggering a chase sound, and switching the AI to sprint speed.
-
-**Physics-Based Interaction**
-All puzzle interactions are physical. Fuses are grabbed and pushed into slots using collision-based snapping (`AttachActorToComponent` with Snap to Target). The keypad uses a `Sphere Collision` on the player's fingertip — pressing a button is a literal physical overlap event. No laser pointers, no UI menus.
-
-**Optimization for VR**
-The project targets stable 72 FPS on mobile VR hardware. Key decisions: Forward Shading over Deferred Rendering, MSAA 4x anti-aliasing, fully baked lighting via Lightmass, bulk UV generation to fix lightmap artifacts, and Merge Actors to reduce draw call count.
-
-**Adaptive Audio**
-Two music tracks — a low patrol drone and a high-tempo industrial chase beat — crossfade over 0.5 seconds when the AI switches states. Enemy footsteps use binaural spatial audio with distance attenuation, letting the player track the AI through walls by ear alone.
-
-**Hybrid Locomotion**
-Smooth joystick movement with a dynamic vignette system (custom material that darkens peripheral vision proportional to player speed), plus teleport as a fallback. Head-mounted flashlight attached to the VR camera rather than the hand — forces the player to physically turn and face what they want to see.
-
----
-
-## Built With
+<details>
+<summary>More screenshots</summary>
 
 | | |
-|---|---|
-| **Engine** | Unreal Engine 5.6 |
-| **Characters** | MetaHuman Creator |
-| **Scripting** | Blueprints |
-| **AI** | PawnSensing, Behavior Trees |
-| **Platform** | PC VR (Meta Quest 3 target) |
-| **Rendering** | Forward Shading, MSAA 4x, Baked Lightmass |
-| **Audio** | UE5 Spatial Audio, Attenuation, Sound Cues |
+|:---:|:---:|
+| ![Fuse box](media/screenshots/screenshot_fuse.png) | ![Keypad](media/screenshots/screenshot_keypad.png) |
+| ![Atrium](media/screenshots/screenshot_atrium.png) | ![Interior room](media/screenshots/screenshot_interior.png) |
+| ![Office desk](media/screenshots/screenshot_ai.png) | ![Enemy in a doorway](media/screenshots/thumbnail.png) |
 
----
+</details>
 
-## Research Foundation
+## Limits
 
-This project applies **Stress Inoculation Training (SIT)** methodology — a cognitive-behavioral approach that exposes individuals to controlled, graduated stress to build psychological resilience. The graduated three-stage structure draws from Finseth et al. (2021), who found that incremental stress exposure produces significantly better long-term resilience than skill-only training. The use of VR as the delivery medium is supported by Rizzo & Shilling (2017), who demonstrated that VR induces authentic physiological stress responses that standard screens cannot replicate.
+- I haven't run a user study, so I can't say it builds resilience. Only I and a few friends tried it, informally.
+- I haven't published a measured frame rate.
+- The enemy is simple. It chases what it sees and doesn't search rooms or hiding spots.
 
----
+## About the course documents
 
-## Limitations & Future Work
+The [report](docs/report.pdf) and [slides](docs/presentation.pdf) are what I handed in for the class, and I've left them as they were. Some things in them are out of date or wrong:
 
-- AI uses a basic `MoveTo` command and does not search rooms or investigate hiding spots — a full Behavior Tree would address this
-- Dynamic shadows are disabled to maintain frame rate; the flashlight does not cast real-time shadows from objects
-- The experience is approximately 15–20 minutes — a full training tool would require multiple varied scenarios
-- Future versions could integrate **biofeedback** (heart rate monitor) to dynamically adjust AI aggression based on the player's actual physiological stress level
-- **Voice recognition** (microphone input triggering the AI) would add another layer of physical immersion
+- They describe a standalone Quest 3 build at 72 FPS. What I show here runs on a PC.
+- They say the enemy can hear. It only sees.
+- The report credits the environment to the wrong creator. The right one is below.
 
----
+## What's in this repo
 
-## Documentation
+Documents, screenshots and video. The Unreal project itself isn't here, because it's built on third party assets that I don't want to redistribute.
 
-| Document | Link |
-|---|---|
-| 📄 Final Report | [docs/report.pdf](docs/report.pdf) |
-| 📊 Presentation | [docs/presentation.pdf](docs/presentation.pdf) |
+## Credits
 
----
+- Environment: *Horror Office* asset pack by Daniel Dyatchin
+- Enemy character: Epic Games MetaHuman
+- Engine and VR template: Unreal Engine 5.6
 
-## About
+## About me
 
-**Ehtiram (Ezra) Shukurov** — MS Computer Science, University of Minnesota  
-Research focus: VR, avatar realism, and psychophysical response in immersive environments  
+Ehtiram (Ezra) Shukurov, MS Computer Science student at the University of Minnesota. My thesis is about avatar realism and stress in VR.
 
-[GitHub](https://github.com/Ehtiram-Shukurov) · [LinkedIn](https://linkedin.com/in/ehtiram-shukurov) · [Portfolio](https://your-portfolio-url.com)
+[Portfolio](https://ehtiram-shukurov.github.io/) · [GitHub](https://github.com/Ehtiram-Shukurov) · [LinkedIn](https://linkedin.com/in/ehtiram-shukurov)
