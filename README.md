@@ -4,9 +4,9 @@ A PC VR escape room with an autonomous MetaHuman enemy, built in Unreal Engine 5
 
 > You can't fight back. You can only survive.
 
-[![Gameplay preview: the enemy walking up the corridor](media/video/preview.gif)](media/video/trailer.mp4)
+[![Gameplay preview: the enemy walking up the corridor](media/video/preview.gif)](https://youtu.be/MzoG5nX5VU8)
 
-**[Watch the trailer (54 s)](media/video/trailer.mp4)** · [Original course demo](https://drive.google.com/file/d/1-g529OeXJKjoKnbQD4IJj7RUHxDDUOUf/view?usp=sharing) · [Course report](docs/report.pdf) · [Slides](docs/presentation.pdf)
+**[Watch the trailer (54 s)](https://youtu.be/MzoG5nX5VU8)** · [Original course demo](https://drive.google.com/file/d/1-g529OeXJKjoKnbQD4IJj7RUHxDDUOUf/view?usp=sharing) · [Course report](docs/report.pdf) · [Slides](docs/presentation.pdf)
 
 I built it in Fall 2025 as my final project for CSCI 5619 (Virtual Reality and 3D Interaction) at the University of Minnesota. The idea comes from stress inoculation training, where people get used to pressure by facing it in steps. You're alone in a dark, abandoned building, you have tasks that need your hands, and something is looking for you.
 
